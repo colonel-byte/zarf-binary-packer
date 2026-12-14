@@ -1,0 +1,76 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "reviewers": [
+    "team:maintainers",
+  ],
+  "platformAutomerge": true,
+  "packageRules": [
+    {
+      "matchDatasources": [
+        "regex",
+        "docker",
+        "git-tags",
+        "github-releases"
+      ],
+      "addLabels": [
+        "renovate/oci"
+      ],
+      "groupName": "all dependencies",
+      "groupSlug": "all-dep",
+      "matchPackageNames": [
+        "*"
+      ],
+      "automerge": true
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "addLabels": [
+        "renovate/action"
+      ],
+      "groupName": "all-actions",
+      "groupSlug": "all-actions",
+      "matchPackageNames": [
+        "*"
+      ],
+      "automerge": true
+    },
+    {
+      // our own reusable workflows - take their bumps immediately, no release-age delay
+      "matchPackageNames": [
+        "colonel-byte/.github"
+      ],
+      "minimumReleaseAge": null
+    }
+  ],
+  "dependencyDashboard": {
+    "enabled": true,
+    "autoclose": false,
+    "title": "Dependency Dashboard",
+    "header": "This issue lists Renovate updates and detected dependencies.",
+    "osvVulnerabilitySummary": "unresolved",
+    "reportAbandonment": true,
+    "pinned": false,
+    "customize": {}
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": [
+        "Process custom dependencies"
+      ],
+      "managerFilePatterns": [
+        "/(^|/).+\\.ya?ml(\\.j2)?$/"
+      ],
+      "matchStrings": [
+        "(?m:# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>[a-z-0-9]+?))?\n.+: ?(?<currentValue>v?(:?\\d+\\.?)+)$)",
+        "(?m:# renovate: datasource=(?<datasource>\\S+)(?: versioning=(?<versioning>[a-z-0-9]+?))?\n +repository: (?<depName>\\S+)\n +tag: (?<currentValue>v?(?:\\d+\\.?)+)$)"
+      ],
+      "datasourceTemplate": "{{#if datasource}}{{{datasource}}}{{else}}github-releases{{/if}}",
+      "versioningTemplate": "{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}"
+    }
+  ]
+}

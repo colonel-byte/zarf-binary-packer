@@ -1,0 +1,8 @@
+.DS_Store
+.direnv/
+.idea/
+.scratch/
+*.tar
+*.tar.gz
+*.tgz
+*.zst

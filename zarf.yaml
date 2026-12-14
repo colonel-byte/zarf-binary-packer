@@ -1,0 +1,38 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/zarf-dev/zarf/main/zarf.schema.json
+apiVersion: zarf.dev/v1beta1
+kind: ZarfPackageConfig
+metadata:
+  name: PKGNAME
+  # TEMPLATE: track the upstream chart so renovate bumps the package version with it
+  # renovate: datasource=docker depName=ghcr.io/OWNER/REPO/charts/PKGNAME
+  version: 0.0.0
+  # v1beta1 has no metadata.source; the OCI annotation below carries the repo link
+  annotations:
+    org.opencontainers.image.source: https://github.com/OWNER/REPO
+    # TEMPLATE: one line on what this package deploys
+    org.opencontainers.image.description: Zarf package for deploying PKGNAME
+x-artifacts:
+  chart:
+    # TEMPLATE: every chart OCI ref the package pulls; .github/hack/zarf.sh folds these into the images list
+    # renovate: datasource=docker depName=ghcr.io/OWNER/REPO/charts/PKGNAME
+    - ghcr.io/OWNER/REPO/charts/PKGNAME:0.0.0
+components:
+  - name: PKGNAME-images
+    optional: true
+    selector:
+      flavor: upstream
+    # renvote regenerates this list from `zarf dev find-images` (.github/hack/zarf.sh); hand-written
+    # per-image fields (id, source) survive regeneration, matched on the repository
+    images: []
+  - name: PKGNAME-chart
+    optional: true
+    selector:
+      flavor: upstream
+    import:
+      local:
+        - path: common/zarf.yaml
+    charts:
+      - name: PKGNAME
+        valuesFiles:
+          - path: values/upstream.yml
