@@ -17,13 +17,9 @@ concurrency:
 
 jobs:
   release:
-    # TEMPLATE: check colonel-byte/.github main for a newer commit SHA to pin
     uses: colonel-byte/.github/.github/workflows/zarf-release.yml@6cc07dfb10c14ff4adae9f95146e9481c7419282 # main
     permissions:
       contents: read
       id-token: write
       packages: write
-    with:
-      # TEMPLATE: this package's flavors
-      flavors: '["upstream"]'
     secrets: inherit
