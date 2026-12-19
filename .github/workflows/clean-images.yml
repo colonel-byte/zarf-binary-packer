@@ -10,7 +10,7 @@ on:
 
 jobs:
   ghcr-cleanup-image:
-    uses: colonel-byte/.github/.github/workflows/zarf-clean-images.yml@4bc3310ee9b965ae20d28509aaaa2f803b5a63f7 # main
+    uses: colonel-byte/.github/.github/workflows/zarf-clean-images.yml@8d42025b258f6efb213714a27f143e036ba99d3a # main
     permissions:
       packages: write
     with:
