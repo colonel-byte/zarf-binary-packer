@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   release:
-    uses: colonel-byte/.github/.github/workflows/zarf-release.yml@8d42025b258f6efb213714a27f143e036ba99d3a # main
+    uses: colonel-byte/.github/.github/workflows/zarf-release.yml@87988075dfa01a24f320a1deed41ac53afa5a3a5 # main
     permissions:
       contents: read
       id-token: write
